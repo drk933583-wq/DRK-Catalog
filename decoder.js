@@ -1,9 +1,11 @@
 const Decoder={
 norm:s=>s.toUpperCase().replace(/[^A-Z0-9]/g,""),
-find(code){return XYG_DATA.find(e=>e.status!=="Unknown"&&this.norm(e.code)===this.norm(code))},
+find(code){return XYG_DATA.find(e=>this.norm(e.code)===this.norm(code))},
 decode(text){
  let t=" "+text.toUpperCase().replace(/[–—_]/g,"-")+" ";const found=[],unknown=[];
- const take=(re,make)=>{t=t.replace(re,(...m)=>{const c=make(m),e=this.find(c);e?found.push(e):unknown.push(c);return " "})};
+ const take0=0;const take=(re,make)=>{t=t.replace(re,(...m)=>{const c=make(m),e=this.find(c);e?found.push(e):unknown.push(c);return " "})};
+ take(/\b(\d{4})A(GN)([A-Z]*)(\s*LFW\/X)?(\s*GTN)?/g,m=>{["Eurocode A","GN",m[3].includes("V")&&"Eurocode V","M, O, LFW/X, GTN"].forEach(c=>c&&found.push(this.find(c)));return "Eurocode "+m[1]});
+ take(/\bTIS\s*2602\s*-?\s*2556\b/g,()=>"TIS 2602-2556");
  take(/\bD[O0]T[\s\-.:]*(\d{1,4})\b/g,m=>"DOT-"+m[1]);
  take(/\b43\s?R[\s\-.]*(\d{4,7})\b/g,m=>"43R-"+m[1]);
  take(/\bFMVSS\s*205\b/g,()=>"FMVSS 205");

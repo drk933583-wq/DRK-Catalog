@@ -32,3 +32,30 @@ add("CCC","standard","شهادة الصين الإلزامية (China Compulsory
 add("DATE CODE","extra","أرقام ونقاط تاريخ التصنيع: لم أجد مصدرًا رسميًا من XYG يشرح طريقة قراءتها.","Date digits/dots: no official XYG source found for reading them.",null,U);
 add("PART NUMBER","extra","ترقيم القطع التجاري على الملصق: لم يُعثر على وثيقة XYG رسمية تشرح تركيبه.","Commercial part numbering: no official XYG document found explaining its structure.",null,U);
 add("A / ACOUSTIC","extra","رموز التجهيزات (عزل صوتي، حساس، تسخين...): لا يوجد اختصار XYG رسمي موثق هنا.","Feature abbreviations (acoustic, sensor, heated): no official XYG abbreviation verified.",null,U);
+
+Object.assign(SOURCES,{label:["صورة ملصق XYG من الشركة","assets/label.jpg"],stamp:["صورة ختم XYG من الشركة","assets/stamp.jpg"],
+tis:["TISI: TIS 2602-2556","https://service.tisi.go.th/fulltext/TIS-2602-2556.pdf"],
+ni:["DfI Northern Ireland: glazing marks","https://www.infrastructure-ni.gov.uk/sites/default/files/publications/infrastructure/glass-and-view-of-the-road-feb23.pdf"],
+slash:["SlashGear: country marks","https://www.slashgear.com/1786532/windshield-glass-number-letter-code-meaning"],
+argic:["ARGIC/Eurocode guide","https://vintoglass.com/guides/argic-eurocode-explained"],
+euro:["Eurocode example (forum)","https://lexusownersclub.co.uk/forum/topic/80770-gs450h-windscreen-info"]});
+Object.assign(XYG_DATA.find(e=>e.code==="E000039"),{status:V,src:"stamp",ar:"رقم CCC المطبوع على ختم وملصق XYG (ظاهر في صور الشركة).",en:"CCC number printed on XYG stamp and label."});
+add("M-848","product","رقم موديل الزجاج على ختم زجاج XYG مصفح تصنيف AS1.","Glazing model number on an XYG laminated AS1 stamp.","stamp");
+add("43R-001853","brand","رقم اعتماد ECE R43 المطبوع على ختم XYG.","ECE R43 approval number on the XYG stamp.","stamp");
+add("LAMINATED","standard","زجاج مصفح (طبقتان بينهما طبقة بلاستيكية).","Laminated safety glass.","nz");
+add("//","standard","رقم روماني II بجوار علامة E: زجاج أمامي مصفح عادي حسب ترميز R43.","Roman II by the E-mark: ordinary laminated windscreen (R43).","ni");
+add("TIS 2602-2556","standard","المعيار الصناعي التايلاندي لزجاج الأمان للمركبات (مع شعار TISI الدائري).","Thai standard for vehicle safety glazing.","tis");
+add("TISI","standard","علامة المعهد التايلاندي للمعايير الصناعية.","Thai Industrial Standards Institute mark.","slash");
+add("SABS","standard","علامة اعتماد جنوب أفريقيا.","South African approval mark.","slash");
+add("SNI","standard","ظاهرة على الختم. يُعرف SNI بأنه المعيار الوطني الإندونيسي، لكني لم أوثقه بمصدر هنا.","On the stamp. SNI is generally the Indonesian National Standard; not sourced here.",null,P);
+add("N-MARK","extra","الشعار الذي يشبه حرف N بين خطين: لم يُتحقق من الجهة المانحة.","The striped N logo: issuer not verified.",null,U);
+add("A↓S1","standard","خط AS1: الزجاج في اتجاه السهم يحقق متطلب نفاذ الضوء 70%.","AS1 line: glass in the arrow direction meets 70% light transmission.","nz");
+add("Eurocode 4457","product","أول 4 أرقام في Eurocode تحدد موديل السيارة. اسم السيارة المقابل للرقم 4457 غير متحقق منه.","First 4 digits identify the vehicle model; which car 4457 is was not verified.","argic",P);
+add("Eurocode A","product","الحرف A بعد رقم السيارة: زجاج أمامي.","A = windscreen.","argic",P);
+add("GN","product","لون الزجاج أخضر.","Green tint.","euro",P);
+add("Eurocode V","product","V: فتحة رؤية رقم الشاسيه VIN.","V = VIN notch/window.","euro",P);
+add("M, O, LFW/X, GTN","product","باقي حروف الملصق: لم يتم التحقق من معناها. لا تعتمد على تخمينها.","Remaining label letters: meaning not verified.",null,U);
+add("SL220126248","extra","رقم تسلسلي/تشغيل على الملصق؛ تركيبه غير موثق.","Serial/batch number on the label; structure undocumented.","label",U);
+add("22 + ••••••","extra","كود تاريخ الإنتاج على الختم. الرقم 22 يُرجح أنه سنة 2022، وطريقة قراءة النقاط لدى XYG غير موثقة.","Date code; 22 likely means 2022, dot method undocumented.","stamp",P);
+const EXAMPLES={label:["Eurocode 4457","Eurocode A","GN","Eurocode V","M, O, LFW/X, GTN","SL220126248","XYG","E000039","CCC","ECE R43","FMVSS 205","A↓S1"],
+stamp:["XYG","LAMINATED","DOT-563","AS1","M-848","E000039","CCC","E1","E-MARK","//","43R-001853","TIS 2602-2556","TISI","SABS","SNI","N-MARK","22 + ••••••"]};
