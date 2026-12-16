@@ -1,0 +1,34 @@
+// قاعدة البيانات: لإضافة رمز أضف سطرًا إلى XYG_DATA بنفس الحقول. لا تضف معلومة دون مصدر.
+const SOURCES={
+ameca:["AMECA glazing compliance list (2015-09-11)","https://www.ameca.org/wp-content/uploads/2015/09/AMECA-List-of-FMVSS-205-and-ANSI-Z26.1-Compliant-Glazing-Material-September-11-2015.pdf"],
+dot:["DOT code list (third-party copy)","https://www.citsa.com.mx/en/images/Normas/DOT_list.pdf"],
+forum:["Glass stamp reported on a forum","https://pub24.bravenet.com/forum/static/show.php?usernum=2036554146&frmid=6&msgid=911814"],
+bhp:["Team-BHP forum","https://www.team-bhp.com/forum/technical-stuff/175069-automotive-window-glass-codes.html"],
+cfr:["49 CFR 571.205","https://www.law.cornell.edu/cfr/text/49/571.205"],
+r43:["UN Regulation No. 43","https://eur-lex.europa.eu/eli/reg/2014/43(2)/oj/eng/pdf"],
+ece:["UNECE TRANS/WP.29/671","https://digitallibrary.un.org/record/1492829/files/%5EE_ECE_%5ETRANS_WP-29_671-EN.pdf"],
+nz:["NZTA glazing manual","https://vehicleinspection.nzta.govt.nz/virms/entry-certification/i-and-c/vision/glazing"],
+ccc:["Fuyao lexicon (CCC definition)","https://www.fygi.com/en/lexicon/details_608_15865.html"]};
+const V="Verified",P="Partially Verified",U="Unknown";
+const XYG_DATA=[];
+const add=(code,cat,ar,en,src,status=V)=>XYG_DATA.push({code,cat,ar,en,src,status});
+// أرقام الموديل M كما وردت في قائمة AMECA: [AS, اللون, الأرقام]
+[[1,"Brown","1148 1158 1168"],[1,"Clear","150 158 168"],[1,"Blue","348 358"],[1,"Green","650 658 668"],[2,"Green","1464 1564 550 560"],[2,"Clear","2264 235 260 540"],[3,"Grey","1235"],[3,"Brown","2640"]]
+.forEach(([as,color,list])=>list.split(" ").forEach(n=>add("M-"+n,"product",`رقم موديل زجاج (Model number) مسجل لـ XYG تحت DOT-563، تصنيف AS-${as}، اللون ${color}. ليس رقم قطعة تجاري، ولا يوجد مصدر يفسر خانات الرقم منفردة.`,`Glazing model number listed for XYG under DOT-563: AS-${as}, ${color}. Not a commercial part number; no source explains its individual digits.`,"ameca")));
+add("XYG","brand","العلامة المسجلة في قائمة AMECA لشعار Xinyi Automobile Glass.","Mark listed by AMECA as the Xinyi Automobile Glass logo.","ameca");
+add("DOT-563","brand","رمز الشركة المصنعة لدى DOT المرتبط بزجاج XYG. اسم المنشأة في قائمة الرموز: Shenzhen Automotive Glass Manufacturing، الصين. قد يظهر أيضًا تحت علامات تجارية أخرى، فلا يعني وحده أن العلامة XYG.","DOT manufacturer code tied to XYG glass (Shenzhen Automotive Glass Manufacturing, China). Other brands may carry it too.","ameca");
+add("E000039","brand","رقم مصنع CCC ورد على زجاج Xinyi في بلاغات منتديات فقط.","CCC factory number reported on Xinyi glass in forums only.","bhp",P);
+add("E000199","brand","رقم CCC ورد مع Xinyi في منتدى فقط.","CCC number reported with Xinyi in a forum only.","bhp",P);
+add("43R-001533","brand","رقم اعتماد ECE R43 شوهد في ختم واحد منقول في منتدى؛ لا يُعمم على كل منتجات XYG.","ECE R43 approval number seen on one reported stamp; do not generalise.","forum",P);
+add("DOT","standard","رمز يضيفه المصنع مع رقمه المعيّن من NHTSA للتصديق على مطابقة FMVSS 205.","Added with the NHTSA-assigned maker number to certify FMVSS 205 compliance.","cfr");
+add("FMVSS 205","standard","المعيار الأمريكي لمواد الزجاج في المركبات، ويعتمد ANSI/SAE Z26.1-1996.","US vehicle glazing standard; incorporates ANSI/SAE Z26.1-1996.","cfr");
+add("AS1","standard","زجاج صالح للاستخدام في أي موضع بالمركبة، بما فيه الزجاج الأمامي.","May be used anywhere in the vehicle, including the windscreen.","nz");
+add("AS2","standard","صالح لأي موضع عدا الزجاج الأمامي.","Anywhere except the windscreen.","nz");
+add("AS3","standard","للزجاج الخلفي والجانبي الخلفي فقط.","Rear and rear side windows only.","nz");
+add("ECE R43","standard","لائحة الأمم المتحدة لاعتماد زجاج الأمان وتركيبه. تظهر غالبًا بصيغة 43R.","UN regulation on approval of safety glazing; often printed as 43R.","r43");
+add("E-MARK","standard","علامة E داخل دائرة يليها رقم الدولة المانحة للاعتماد (مثل 1 لألمانيا)، وليست بلد الصنع بالضرورة.","Circled E plus the number of the approving country (e.g. 1 Germany), not necessarily the country of manufacture.","ece");
+add("E1","standard","اعتماد ECE صادر عن ألمانيا.","ECE approval granted by Germany.","ece");
+add("CCC","standard","شهادة الصين الإلزامية (China Compulsory Certification).","China Compulsory Certification.","ccc");
+add("DATE CODE","extra","أرقام ونقاط تاريخ التصنيع: لم أجد مصدرًا رسميًا من XYG يشرح طريقة قراءتها.","Date digits/dots: no official XYG source found for reading them.",null,U);
+add("PART NUMBER","extra","ترقيم القطع التجاري على الملصق: لم يُعثر على وثيقة XYG رسمية تشرح تركيبه.","Commercial part numbering: no official XYG document found explaining its structure.",null,U);
+add("A / ACOUSTIC","extra","رموز التجهيزات (عزل صوتي، حساس، تسخين...): لا يوجد اختصار XYG رسمي موثق هنا.","Feature abbreviations (acoustic, sensor, heated): no official XYG abbreviation verified.",null,U);
