@@ -59,3 +59,7 @@ add("SL220126248","extra","رقم تسلسلي/تشغيل على الملصق؛ 
 add("22 + ••••••","extra","كود تاريخ الإنتاج على الختم. الرقم 22 يُرجح أنه سنة 2022، وطريقة قراءة النقاط لدى XYG غير موثقة.","Date code; 22 likely means 2022, dot method undocumented.","stamp",P);
 const EXAMPLES={label:["Eurocode 4457","Eurocode A","GN","Eurocode V","M, O, LFW/X, GTN","SL220126248","XYG","E000039","CCC","ECE R43","FMVSS 205","A↓S1"],
 stamp:["XYG","LAMINATED","DOT-563","AS1","M-848","E000039","CCC","E1","E-MARK","//","43R-001853","TIS 2602-2556","TISI","SABS","SNI","N-MARK","22 + ••••••"]};
+add("DOT-750","brand","مسجل باسم XYG (HK), Ltd. في Yuen Long، هونغ كونغ.","Registered to XYG (HK), Ltd., Yuen Long, Hong Kong.","dot");
+[["E2","فرنسا","France"],["E4","هولندا","Netherlands"],["E6","بلجيكا","Belgium"],["E11","المملكة المتحدة","United Kingdom"],["E13","لوكسمبورغ","Luxembourg"]].forEach(([c,a,e])=>add(c,"standard","اعتماد ECE صادر من "+a+".","ECE approval granted by "+e+".","ece"));
+add("I","standard","بجوار علامة E: زجاج أمامي مقسّى.","By the E-mark: toughened windscreen.","ni");
+add("III","standard","بجوار علامة E: زجاج أمامي مصفح معالج.","By the E-mark: treated laminated windscreen.","ni");
